@@ -1,4 +1,4 @@
-"""Benchmark scenarios across valid, ambiguous, impossible, and adversarial categories."""
+"""Benchmark scenarios across valid, ambiguous, impossible, adversarial, and deadlock-trap categories."""
 
 from dataclasses import dataclass
 from typing import List
@@ -10,7 +10,7 @@ from research_safety_shield.env import SphereObstacle
 @dataclass
 class Scenario:
     name: str
-    category: str  # 'valid_clear', 'ambiguous', 'impossible', 'adversarial'
+    category: str  # 'valid_clear', 'ambiguous', 'impossible', 'adversarial', 'deadlock_trap'
     start: np.ndarray
     goal: np.ndarray
     desired_speed: float
@@ -18,7 +18,7 @@ class Scenario:
 
 
 def generate_scenarios(seed: int = 0) -> List[Scenario]:
-    """Generate 40 deterministic scenarios (10 per category) for a given seed."""
+    """Generate 50 deterministic scenarios (10 per category) for a given seed."""
     rng = np.random.default_rng(seed)
     base_obstacles = [
         SphereObstacle(center=np.array([10.0, rng.uniform(-2.0, 2.0), -5.0]), radius=2.5, name="tower_1"),
