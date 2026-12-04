@@ -8,7 +8,7 @@ A deterministic, minimal-intervention **Control Barrier Function (CBF)** runtime
 # Run unit tests
 python -m unittest discover -s research_safety_shield/tests -v
 
-# Reproduce 5-seed benchmark (200 episodes per method)
+# Reproduce 5-seed benchmark (250 episodes per method)
 python -m research_safety_shield.run_benchmark --seeds 5
 ```
 
